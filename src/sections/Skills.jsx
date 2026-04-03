@@ -1,0 +1,158 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const categories = {
+  Frontend: [
+    { name: "React", img: "https://skillicons.dev/icons?i=react" },
+    { name: "Next.js", img: "https://skillicons.dev/icons?i=nextjs" },
+    { name: "TypeScript", img: "https://skillicons.dev/icons?i=ts" },
+    { name: "Tailwind CSS", img: "https://skillicons.dev/icons?i=tailwind" },
+  ],
+  Backend: [
+    { name: "Node.js", img: "https://skillicons.dev/icons?i=nodejs" },
+    { name: "Express", img: "https://skillicons.dev/icons?i=express" },
+    { name: "MongoDB", img: "https://skillicons.dev/icons?i=mongodb" },
+  ],
+  "AI Engineering": [
+    { name: "Vector DB", img: "https://img.icons8.com/color/96/network.png" },
+    { name: "RAG System", img: "https://img.icons8.com/color/96/database.png" },
+    { name: "LLM APIs", img: "https://img.icons8.com/color/96/artificial-intelligence.png" },
+    { name: "Prompt Engineering", img: "https://img.icons8.com/color/96/cloud.png" },
+  ],
+  Infrastructure: [
+    { name: "AWS", img: "https://skillicons.dev/icons?i=aws" },
+    { name: "CI/CD", img: "https://img.icons8.com/color/96/infinity.png" },
+    { name: "Docker", img: "https://skillicons.dev/icons?i=docker" },
+    { name: "Redis", img: "https://skillicons.dev/icons?i=redis" },
+  ],
+  "Engineering Skills": [
+    { name: "System Design", img: "https://img.icons8.com/color/96/cube.png" },
+    { name: "Microservices", img: "https://img.icons8.com/color/96/network.png" },
+  ],
+};
+
+const Skills = () => {
+  const [active, setActive] = useState("Frontend");
+
+  return (
+    <section className="bg-black text-white px-6 py-28 relative overflow-hidden">
+
+      {/* 🔥 BACKGROUND GLOW */}
+      <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full"></div>
+      <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full"></div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 80 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="max-w-7xl mx-auto text-center"
+      >
+
+        {/* BADGE */}
+        <div className="inline-block px-6 py-2 rounded-full bg-green-500/20 text-green-300 text-sm mb-6">
+          TECHNOLOGIES
+        </div>
+
+        {/* HEADING */}
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-10">
+          Industry Tools You'll Master
+        </h2>
+
+        {/* TABS */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {Object.keys(categories).map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActive(cat)}
+              className={`
+                px-5 py-2 rounded-xl border text-sm transition
+                ${
+                  active === cat
+                    ? "bg-green-500 text-black border-green-500"
+                    : "border-white/20 text-white hover:border-green-400"
+                }
+              `}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* CARD CONTAINER */}
+        <div className="border border-white/10 rounded-2xl p-6 sm:p-10 bg-white/5 backdrop-blur-lg">
+
+          <h3 className="text-lg mb-8 tracking-wide">
+            TOOLS AND TECHNOLOGIES
+          </h3>
+
+          {/* 🔥 ANIMATED GRID */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
+              transition={{ duration: 0.35 }}
+              className="
+                grid
+                grid-cols-[repeat(auto-fit,minmax(160px,1fr))]
+                gap-6
+              "
+            >
+
+              {categories[active].map((item, i) => (
+                <motion.div
+                  key={item.name}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: i * 0.05 }}
+                  className="
+                    p-6 rounded-xl
+                    border border-white/10
+                    bg-black
+                    flex flex-col items-center justify-center
+                    relative overflow-hidden
+                    group
+                  "
+                >
+
+                  {/* 🔥 HOVER GLOW */}
+                  <div className="
+                    absolute inset-0 opacity-0 group-hover:opacity-100
+                    bg-gradient-to-br from-green-500/10 to-transparent
+                    transition
+                  "></div>
+
+                  {/* ICON */}
+                  <img
+                    src={item.img}
+                    alt={item.name}
+                    className="
+                      w-14 h-14 mb-4
+                      transition duration-300
+                      group-hover:scale-110
+                      drop-shadow-[0_0_12px_rgba(0,255,150,0.6)]
+                    "
+                  />
+
+                  {/* TEXT */}
+                  <p className="text-sm text-gray-300">
+                    {item.name}
+                  </p>
+
+                </motion.div>
+              ))}
+
+            </motion.div>
+          </AnimatePresence>
+
+        </div>
+
+      </motion.div>
+
+    </section>
+  );
+};
+
+export default Skills;
