@@ -3,10 +3,15 @@ import { useState } from "react";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleScroll = (id) => {
+    const section = document.getElementById(id.toLowerCase());
+    section?.scrollIntoView({ behavior: "smooth" });
+    setIsOpen(false); // close mobile menu
+  };
+
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50">
       
-      {/* Glass Container */}
       <div className="
         flex items-center justify-between
         px-6 py-3
@@ -18,7 +23,10 @@ const Navbar = () => {
       ">
 
         {/* Logo */}
-        <h1 className="text-white font-semibold text-lg tracking-wide">
+        <h1
+          onClick={() => handleScroll("home")}
+          className="text-white font-semibold text-lg tracking-wide cursor-pointer"
+        >
           Mayank.dev
         </h1>
 
@@ -27,6 +35,7 @@ const Navbar = () => {
           {["Home", "Projects", "About", "Skills", "Contact"].map((item) => (
             <li
               key={item}
+              onClick={() => handleScroll(item)}
               className="cursor-pointer hover:text-white transition"
             >
               {item}
@@ -43,7 +52,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Glass Menu */}
+      {/* Mobile Menu */}
       {isOpen && (
         <div className="
           mt-2 rounded-2xl
@@ -52,11 +61,15 @@ const Navbar = () => {
           px-6 py-4 md:hidden
         ">
           <ul className="flex flex-col gap-4 text-white/80">
-            <li>Home</li>
-            <li>Projects</li>
-            <li>About</li>
-            <li>Skills</li>
-            <li>Contact</li>
+            {["Home", "Projects", "About", "Skills", "Contact"].map((item) => (
+              <li
+                key={item}
+                onClick={() => handleScroll(item)}
+                className="cursor-pointer"
+              >
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       )}

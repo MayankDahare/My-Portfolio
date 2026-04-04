@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
   return (
-    <section className="min-h-screen bg-black text-white flex items-center px-6 pt-24 relative overflow-hidden">
+    <section id="home" className="min-h-screen bg-black text-white flex items-center px-6 pt-24 relative overflow-hidden">
 
       {/* Subtle Gradient Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-green-500/10 blur-[120px] rounded-full"></div>
@@ -34,7 +34,7 @@ const Hero = () => {
 
   {/* Buttons */}
   <div className="flex flex-wrap gap-4 pt-2">
-    <button className="px-6 py-3 bg-green-500 rounded-full font-medium hover:bg-green-400 transition">
+    <button  className="px-6 py-3 bg-green-500 rounded-full font-medium hover:bg-green-400 transition">
       View Projects →
     </button>
 

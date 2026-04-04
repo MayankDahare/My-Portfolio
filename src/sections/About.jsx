@@ -4,7 +4,7 @@ import profile from "../assets/profile.png";
 
 const About = () => {
   return (
-    <section className="bg-black text-white px-6 py-28 relative overflow-hidden">
+    <section id="about" className="bg-black text-white px-6 py-32 relative overflow-hidden">
 
       {/* Glow Background */}
       <div className="absolute right-10 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-orange-500/20 blur-[140px] rounded-full"></div>
@@ -96,15 +96,15 @@ const About = () => {
           {/* 🔥 REAL ICONS */}
           <div className="flex gap-5 pt-4 text-xl">
 
-            <a href="#" className="text-white hover:text-orange-500 transition">
+            <a href="https://github.com/MayankDahare" className="text-white hover:text-orange-500 transition">
               <FaGithub />
             </a>
 
-            <a href="#" className="text-blue-500 hover:scale-110 transition">
+            <a href="https://www.linkedin.com/in/mayank-dahare/" className="text-blue-500 hover:scale-110 transition">
               <FaLinkedin />
             </a>
 
-            <a href="#" className="text-pink-500 hover:scale-110 transition">
+            <a href="https://www.instagram.com/mayank.dahare_/" className="text-pink-500 hover:scale-110 transition">
               <FaInstagram />
             </a>
 

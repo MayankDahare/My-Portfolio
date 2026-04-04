@@ -1,3 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @import "tailwindcss";
 
 
+
+
+/* loader */
+
+.loader-letter {
+  font-family: 'Bebas Neue', sans-serif;
+
+  /* 🔥 MAIN FIX */
+font-size: clamp(90px, 12vw, 200px);  
+
+  color: rgba(255,255,255,0.1);
+  opacity: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.1s;
+}
+
+/* responsive */
+@media (min-width: 768px) {
+  .loader-letter {
+    font-size: 300px;
+  }
+}

@@ -29,10 +29,10 @@ const Footer = () => {
             </h3>
 
             <div className="flex flex-col gap-2 text-sm">
-              <a href="#" className="hover:text-green-400 transition">Home</a>
-              <a href="#" className="hover:text-green-400 transition">About</a>
-              <a href="#" className="hover:text-green-400 transition">Projects</a>
-              <a href="#" className="hover:text-green-400 transition">Contact</a>
+              <a href="#home" className="hover:text-green-400 transition">Home</a>
+              <a href="#about" className="hover:text-green-400 transition">About</a>
+              <a href="#projects" className="hover:text-green-400 transition">Projects</a>
+              <a href="#contact" className="hover:text-green-400 transition">Contact</a>
             </div>
           </div>
 
@@ -44,15 +44,15 @@ const Footer = () => {
 
             <div className="flex gap-5 text-xl">
 
-              <a href="#" className="hover:text-green-400 transition">
+              <a href="https://github.com/MayankDahare" className="hover:text-green-400 transition">
                 <FaGithub />
               </a>
 
-              <a href="#" className="hover:text-blue-500 transition">
+              <a href="https://www.linkedin.com/in/mayank-dahare/" className="hover:text-blue-500 transition">
                 <FaLinkedin />
               </a>
 
-              <a href="#" className="hover:text-pink-500 transition">
+              <a href="https://www.instagram.com/mayank.dahare_/" className="hover:text-pink-500 transition">
                 <FaInstagram />
               </a>
 

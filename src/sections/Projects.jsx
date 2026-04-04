@@ -21,7 +21,7 @@ const projects = [
 
 const Projects = () => {
   return (
-    <section className="bg-black text-white px-6 py-32">
+    <section id="projects" className="bg-black text-white px-6 py-10">
 
       <div className="max-w-7xl mx-auto">
 

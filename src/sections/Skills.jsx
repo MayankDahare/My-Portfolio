@@ -3,15 +3,27 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const categories = {
   Frontend: [
-    { name: "React", img: "https://skillicons.dev/icons?i=react" },
-    { name: "Next.js", img: "https://skillicons.dev/icons?i=nextjs" },
-    { name: "TypeScript", img: "https://skillicons.dev/icons?i=ts" },
-    { name: "Tailwind CSS", img: "https://skillicons.dev/icons?i=tailwind" },
+     { name: "React.js", img: "https://skillicons.dev/icons?i=react" },
+  { name: "Redux Toolkit", img: "https://img.icons8.com/color/96/redux.png" },
+  { name: "Context API", img: "https://img.icons8.com/color/96/react-native.png" },
+  { name: "Custom Hooks", img: "https://img.icons8.com/color/96/code.png" },
+  { name: "API Integration", img: "https://img.icons8.com/color/96/api-settings.png" },
+  { name: "React Optimization", img: "https://img.icons8.com/color/96/performance.png" },
+  { name: "Tailwind CSS", img: "https://skillicons.dev/icons?i=tailwind" },
+  { name: "HTML5", img: "https://skillicons.dev/icons?i=html" },
+  { name: "CSS3", img: "https://skillicons.dev/icons?i=css" },
+{ name: "Shadcn UI", img: "https://img.icons8.com/fluency/96/design.png" },
   ],
   Backend: [
-    { name: "Node.js", img: "https://skillicons.dev/icons?i=nodejs" },
-    { name: "Express", img: "https://skillicons.dev/icons?i=express" },
-    { name: "MongoDB", img: "https://skillicons.dev/icons?i=mongodb" },
+     { name: "Node.js", img: "https://skillicons.dev/icons?i=nodejs" },
+  { name: "Express.js", img: "https://skillicons.dev/icons?i=express" },
+  { name: "MongoDB", img: "https://skillicons.dev/icons?i=mongodb" },
+  { name: "REST APIs", img: "https://img.icons8.com/color/96/api.png" },
+  { name: "Authentication (JWT)", img: "https://img.icons8.com/color/96/lock--v1.png" },
+  { name: "API Integration", img: "https://img.icons8.com/color/96/api-settings.png" },
+  { name: "Database Design", img: "https://img.icons8.com/color/96/database.png" },
+  { name: "Middleware", img: "https://img.icons8.com/color/96/network.png" },
+  { name: "Error Handling", img: "https://img.icons8.com/color/96/error.png" },
   ],
   "AI Engineering": [
     { name: "Vector DB", img: "https://img.icons8.com/color/96/network.png" },
@@ -20,14 +32,16 @@ const categories = {
     { name: "Prompt Engineering", img: "https://img.icons8.com/color/96/cloud.png" },
   ],
   Infrastructure: [
-    { name: "AWS", img: "https://skillicons.dev/icons?i=aws" },
-    { name: "CI/CD", img: "https://img.icons8.com/color/96/infinity.png" },
     { name: "Docker", img: "https://skillicons.dev/icons?i=docker" },
     { name: "Redis", img: "https://skillicons.dev/icons?i=redis" },
   ],
   "Engineering Skills": [
-    { name: "System Design", img: "https://img.icons8.com/color/96/cube.png" },
-    { name: "Microservices", img: "https://img.icons8.com/color/96/network.png" },
+   { name: "System Design", img: "https://img.icons8.com/color/96/blueprint.png" },
+  { name: "Microservices Architecture", img: "https://img.icons8.com/color/96/network.png" },
+  { name: "Scalable Architecture", img: "https://img.icons8.com/color/96/flow-chart.png" },
+  { name: "API Design", img: "https://img.icons8.com/color/96/api.png" },
+  { name: "Caching (Redis)", img: "https://skillicons.dev/icons?i=redis" },
+  { name: "Load Handling", img: "https://img.icons8.com/color/96/speed.png" },
   ],
 };
 
@@ -35,7 +49,7 @@ const Skills = () => {
   const [active, setActive] = useState("Frontend");
 
   return (
-    <section className="bg-black text-white px-6 py-28 relative overflow-hidden">
+    <section id="skills" className="bg-black text-white px-6 py-5 relative overflow-hidden">
 
       {/* 🔥 BACKGROUND GLOW */}
       <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full"></div>
@@ -50,13 +64,13 @@ const Skills = () => {
       >
 
         {/* BADGE */}
-        <div className="inline-block px-6 py-2 rounded-full bg-green-500/20 text-green-300 text-sm mb-6">
-          TECHNOLOGIES
+        <div className="inline-block px-6 py-2 rounded-full bg-green-500/20 text-green-300 text-lg mb-6">
+          TECH STACK
         </div>
 
         {/* HEADING */}
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-10">
-          Industry Tools You'll Master
+          Technologies Behind My Work
         </h2>
 
         {/* TABS */}
@@ -95,10 +109,11 @@ const Skills = () => {
               exit={{ opacity: 0, y: -30 }}
               transition={{ duration: 0.35 }}
               className="
-                grid
-                grid-cols-[repeat(auto-fit,minmax(160px,1fr))]
-                gap-6
-              "
+  grid
+grid-cols-[repeat(auto-fit,minmax(160px,200px))]
+justify-center
+gap-6
+"
             >
 
               {categories[active].map((item, i) => (

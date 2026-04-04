@@ -3,7 +3,7 @@ import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
 
 const Contact = () => {
   return (
-    <section className="bg-black text-white px-6 py-28 relative overflow-hidden">
+    <section id="contact" className="bg-black text-white px-6 py-28 relative overflow-hidden">
 
       {/* 🔥 BACKGROUND GRADIENT GLOW */}
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-green-500/10 via-transparent to-transparent blur-[120px]"></div>
@@ -52,7 +52,7 @@ const Contact = () => {
                 <FaEnvelope />
                 <div>
                   <p className="text-sm text-gray-400">Email us</p>
-                  <p className="text-sm">mayank@email.com</p>
+                  <p className="text-sm">mayankdahare56@gmail.com</p>
                 </div>
               </div>
               <span>↗</span>
@@ -64,7 +64,7 @@ const Contact = () => {
                 <FaPhone />
                 <div>
                   <p className="text-sm text-gray-400">Call us</p>
-                  <p className="text-sm">+91 12345 67890</p>
+                  <p className="text-sm">+91 9893362709</p>
                 </div>
               </div>
               <span>↗</span>
@@ -76,7 +76,7 @@ const Contact = () => {
                 <FaMapMarkerAlt />
                 <div>
                   <p className="text-sm text-gray-400">Location</p>
-                  <p className="text-sm">Bhopal, India</p>
+                  <p className="text-sm">Madhya Pradesh, India</p>
                 </div>
               </div>
               <span>↗</span>
