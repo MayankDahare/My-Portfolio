@@ -52,8 +52,9 @@ const Skills = () => {
     <section id="skills" className="bg-black text-white px-6 py-5 relative overflow-hidden">
 
       {/* 🔥 BACKGROUND GLOW */}
-      <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full"></div>
-      <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full"></div>
+      <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+<div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-green-500/10 blur-[120px] rounded-full pointer-events-none"></div>
 
       <motion.div
         initial={{ opacity: 0, y: 80 }}
@@ -135,8 +136,8 @@ gap-6
                   {/* 🔥 HOVER GLOW */}
                   <div className="
                     absolute inset-0 opacity-0 group-hover:opacity-100
-                    bg-gradient-to-br from-green-500/10 to-transparent
-                    transition
+                    bg-linear-to-br from-green-500/10 to-transparent
+                    transition pointer-events-none
                   "></div>
 
                   {/* ICON */}
