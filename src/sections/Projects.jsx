@@ -22,10 +22,9 @@ const projects = [
 const Projects = () => {
   return (
     <section id="projects" className="bg-black text-white px-6 py-10">
-
       <div className="max-w-7xl mx-auto">
 
-        {/* 🔥 PREMIUM HEADING */}
+        {/* HEADING */}
         <div className="text-center mb-24">
           <h2 className="
             text-5xl sm:text-6xl md:text-7xl font-extrabold
@@ -40,90 +39,129 @@ const Projects = () => {
           </p>
         </div>
 
-        {/* PROJECT LIST */}
+        {/* PROJECTS */}
         <div className="space-y-32">
 
           {projects.map((project, i) => {
             const reverse = i % 2 !== 0;
 
             return (
-            <motion.div
-  key={i}
-  initial={{ opacity: 0, y: 80 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.7 }}
-  className="relative rounded-[30px] overflow-hidden"
->
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 100 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                whileHover="hover"
+                className="
+                  relative rounded-[30px] overflow-hidden group
+                  cursor-pointer
+                "
+              >
 
-  {/* 🔥 BACKGROUND IMAGE (YOUR EXACT DESIGN) */}
-  <img
-    src={cardBg}
-    alt="card bg"
-    className="absolute inset-0 w-full h-full object-cover"
-  />
+                {/* BACKGROUND */}
+                <motion.img
+                  src={cardBg}
+                  alt="card bg"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  variants={{
+                    hover: { scale: 1.05 }
+                  }}
+                  transition={{ duration: 0.6 }}
+                />
 
-  {/* 🔥 DARK OVERLAY (for readability) */}
-  <div className="absolute inset-0 bg-black/40"></div>
+                {/* OVERLAY */}
+                <motion.div
+                  className="absolute inset-0 bg-black/40"
+                  variants={{
+                    hover: { backgroundColor: "rgba(0,0,0,0.2)" }
+                  }}
+                  transition={{ duration: 0.4 }}
+                />
 
-  {/* 🔥 CONTENT */}
-  <div className="
-    relative z-10
-    flex flex-col md:flex-row
-    p-6 sm:p-10
-    gap-8 items-center
-  ">
+                {/* GLOW EFFECT */}
+                <motion.div
+                  className="
+                    absolute inset-0 opacity-0
+                    bg-gradient-to-r from-green-500/10 via-transparent to-green-500/10
+                  "
+                  variants={{
+                    hover: { opacity: 1 }
+                  }}
+                  transition={{ duration: 0.5 }}
+                />
 
-    {/* IMAGE */}
-    <div className="md:w-1/2 w-full">
-      <img
-        src={project.img}
-        alt={project.title}
-        className="rounded-2xl w-full object-cover shadow-xl"
-      />
-    </div>
+                {/* CONTENT */}
+                <div className={`
+                  relative z-10
+                  flex flex-col md:flex-row
+                  p-6 sm:p-10
+                  gap-8 items-center
+                  ${reverse ? "md:flex-row-reverse" : ""}
+                `}>
 
-    {/* TEXT */}
-    <div className="md:w-1/2 w-full space-y-5 text-white">
+                  {/* IMAGE */}
+                  <motion.div
+                    className="md:w-1/2 w-full"
+                    variants={{
+                      hover: { scale: 1.05, rotate: 1 }
+                    }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <img
+                      src={project.img}
+                      alt={project.title}
+                      className="rounded-2xl w-full object-cover shadow-xl"
+                    />
+                  </motion.div>
 
-      <h3 className="text-2xl sm:text-3xl font-semibold">
-        {project.title}
-      </h3>
+                  {/* TEXT */}
+                  <motion.div
+                    className="md:w-1/2 w-full space-y-5 text-white"
+                    variants={{
+                      hover: { x: 10 }
+                    }}
+                    transition={{ duration: 0.4 }}
+                  >
 
-      <p className="text-white/80">
-        {project.desc}
-      </p>
+                    <h3 className="text-2xl sm:text-3xl font-semibold">
+                      {project.title}
+                    </h3>
 
-      <div className="flex gap-4 flex-wrap">
-        <button className="
-          px-6 py-2
-          bg-green-500
-          rounded-lg
-          hover:bg-green-400
-          transition
-        ">
-          Live Preview →
-        </button>
+                    <p className="text-white/80">
+                      {project.desc}
+                    </p>
 
-        <button className="
-          px-6 py-2
-          border border-white/30
-          rounded-lg
-          hover:bg-white/10
-          transition
-        ">
-          GitHub Repo
-        </button>
-      </div>
+                    <div className="flex gap-4 flex-wrap">
+                      <button className="
+                        px-6 py-2
+                        bg-green-500
+                        rounded-lg
+                        hover:bg-green-400
+                        transition
+                      ">
+                        Live Preview →
+                      </button>
 
-    </div>
+                      <button className="
+                        px-6 py-2
+                        border border-white/30
+                        rounded-lg
+                        hover:bg-white/10
+                        transition
+                      ">
+                        GitHub Repo
+                      </button>
+                    </div>
 
-  </div>
-</motion.div>
+                  </motion.div>
+
+                </div>
+
+              </motion.div>
             );
           })}
 
         </div>
-
       </div>
     </section>
   );
