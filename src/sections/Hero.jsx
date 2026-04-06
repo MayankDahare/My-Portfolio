@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import mayank from "../assets/mayank.png";
 
 const Hero = () => {
   const textRef = useRef(null);
@@ -122,94 +123,42 @@ const Hero = () => {
         </div>
 
         {/* RIGHT */}
-        <motion.div
+        {/* RIGHT IMAGE */}
+<motion.div
   initial={{ opacity: 0, x: 60 }}
   animate={{ opacity: 1, x: 0 }}
-  transition={{ duration: 0.5 }}
+  transition={{ duration: 0.6 }}
   className="
-    w-full md:w-[420px]
-    h-full
-    md:ml-auto
-    rounded-3xl
-    border border-white/10
-    backdrop-blur-xl
-    p-6 sm:p-8
-    flex flex-col justify-between
-    relative overflow-hidden
+    relative
+    w-full
+    h-[400px] sm:h-[500px] md:h-[600px]
+    flex items-end justify-end
   "
-  style={{
-    background: `
-      linear-gradient(
-        to bottom,
-        rgba(10, 30, 20, 0.9),
-        rgba(0, 0, 0, 1)
-      )
-    `
-  }}
 >
 
-  {/* TOP BADGES */}
-  <div className="flex flex-wrap gap-2 mb-5">
-    {[
-      "MERN STACK",
-      "GEN-AI",
-      "MICRO-SERVICES",
-      "Certificate: Yes" 
-    ].map((item) => (
-      <span
-        key={item}
-        className="px-3 py-1 text-xs rounded-lg bg-white/10 border border-white/20 text-gray-300"
-      >
-        {item}
-      </span>
-    ))}
-  </div>
+  {/* IMAGE */}
+  <img
+    src={mayank}
+    alt="Mayank"
+    className="
+      h-full
+      object-contain
+      select-none
+      pointer-events-none
+    "
+  />
 
-  {/* TITLE */}
-  <div className="mb-4">
-    <h3 className="text-lg sm:text-xl font-semibold text-white">
-      Build Real Products <span className="text-gray-400">(Not Just Projects)</span>
-    </h3>
-    <p className="text-sm text-gray-400 mt-2">
-      Certification included with real-world learning experience.
-    </p>
-  </div>
+  {/* 🔥 LEFT FADE (BLEND WITH BG) */}
+  <div className="
+    absolute inset-0
+    bg-gradient-to-r  to-transparent
+  "></div>
 
-  {/* DIVIDER */}
-  <div className="flex items-center gap-3 my-4 text-gray-500 text-sm">
-    <div className="flex-1 h-[1px] bg-white/10"></div>
-    The Next Big Thing+
-    <div className="flex-1 h-[1px] bg-white/10"></div>
-  </div>
-
-  {/* FEATURES */}
-  <ul className="space-y-3 text-sm text-gray-300 mb-6">
-    <li>✔ Scalable MERN Applications</li>
-  <li>✔ REST APIs & Backend Architecture</li>
-  <li>✔ AI Integrations (LLM, RAG, APIs)</li>
-  <li>✔ Clean Code & Performance Optimization</li>
-  <li>✔ Modern UI with Smooth Animations</li>
-  </ul>
-
-  {/* BUTTONS */}
-  <div className="space-y-3 mt-auto">
-    <button className="
-      w-full py-3 rounded-xl
-      bg-green-500 text-black font-medium
-      hover:bg-green-400 transition
-    ">
-      View Projects →
-    </button>
-
-    <button className="
-      w-full py-3 rounded-xl
-      border border-white/20
-      text-white
-      hover:bg-white/10 transition
-    ">
-      Download Resume
-    </button>
-  </div>
+  {/* 🔥 BOTTOM FADE */}
+  <div className="
+    absolute bottom-0 left-0 w-full h-[30%]
+    bg-gradient-to-t from-black to-transparent
+  "></div>
 
 </motion.div>
 
