@@ -39,7 +39,7 @@ const Contact = () => {
           </h2>
 
           <p className="text-gray-400 max-w-md">
-            Have questions or want to work together?  
+            Have questions or want to work together?
             Let’s build something impactful.
           </p>
 

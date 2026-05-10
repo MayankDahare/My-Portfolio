@@ -1,6 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @import "tailwindcss";
 
+@layer utilities {
+  .font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    cursor: none;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    cursor: none;
+  }
+}
 
 
 
@@ -10,9 +28,9 @@
   font-family: 'Bebas Neue', sans-serif;
 
   /* 🔥 MAIN FIX */
-font-size: clamp(90px, 12vw, 200px);  
+  font-size: clamp(90px, 12vw, 200px);
 
-  color: rgba(255,255,255,0.1);
+  color: rgba(255, 255, 255, 0.1);
   opacity: 0;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -31,11 +49,11 @@ font-size: clamp(90px, 12vw, 200px);
 
 .stroke-text {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255,255,255,0.2);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
 }
 
 .highlight-text {
-  color: #ff5a1f;
+  color: #c59f22;
   /* color: #4972C1; */
   opacity: 0;
   transition: opacity 2s ease;

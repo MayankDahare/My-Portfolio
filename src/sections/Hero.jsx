@@ -70,8 +70,8 @@ const Hero = () => {
           className="h-[275px]  object-contain absolute bottom-0 left-0 w-full  bg-gradient-to-t from-blak via-black/70 to-transparent "
         />
 
-               {/* SMOOTH FADE */}
-                 <div className="absolute bottom-0 left-0 w-full h-[45%] bg-gradient-to-t from-black via-black/1 to-transparent"></div>
+        {/* SMOOTH FADE */}
+        <div className="absolute bottom-0 left-0 w-full h-[45%] bg-gradient-to-t from-black via-black/1 to-transparent"></div>
 
 
         {/* NAME (ONLY ONE) */}
@@ -80,8 +80,9 @@ const Hero = () => {
         </h1>
 
         {/* TEXT */}
-        <h2 className="text-lg text-gray-300 leading-snug">
-          Building Scalable Full Stack & AI Powered Applications
+        <h2 className="homesecond-heading font-bebas text-[32px] leading-[36px] sm:text-[40px] sm:leading-[44px] md:text-[56px] md:leading-[60px] tracking-wide w-full">
+          <span className="block text-white">Building Scalable Full Stack</span>
+          <span className="block text-[#0C98FF]">& AI Powered Applications</span>
         </h2>
 
         <p className="text-gray-400 text-sm leading-relaxed px-2">
@@ -89,15 +90,19 @@ const Hero = () => {
           and AI integrations with a strong focus on performance and user experience.
         </p>
 
-        {/* BUTTONS */}
-        <div className="flex flex-col gap-3 w-full">
-          <button className="w-full py-3 bg-green-500 rounded-full font-medium">
-            View Projects →
-          </button>
-
-          <button className="w-full py-3 border border-white/20 rounded-full">
-            Download Resume
-          </button>
+        {/* BUTTON */}
+        <div className="flex w-full mt-2">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="group relative w-full px-8 py-4 overflow-hidden rounded-full font-bold tracking-widest uppercase text-white border border-[#0C98FF]/50 hover:border-[#0C98FF] transition-all duration-300 shadow-[0_0_15px_rgba(12,152,255,0.2)] hover:shadow-[0_0_30px_rgba(12,152,255,0.5)]"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0C98FF]/20 to-transparent group-hover:from-[#0C98FF]/40 transition-all duration-300"></div>
+            <span className="relative z-10 flex items-center justify-center gap-3">
+              Explore Work
+              <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </span>
+          </motion.button>
         </div>
 
       </div>
@@ -137,8 +142,9 @@ const Hero = () => {
 
           </div>
 
-          <h2 className="text-lg sm:text-xl md:text-2xl text-gray-300 font-medium max-w-xl">
-            Building Scalable Full Stack & AI Powered Applications
+          <h2 className="text-[32px] leading-[36px] sm:text-[40px] sm:leading-[44px] md:text-[56px] md:leading-[60px] font-bebas tracking-wide max-w-2xl">
+            <span className="block text-white">Building Scalable Full Stack</span>
+            <span className="block text-[#0C98FF]">& AI Powered Applications</span>
           </h2>
 
           <p className="text-gray-400 max-w-lg">
@@ -146,14 +152,19 @@ const Hero = () => {
             and AI integrations with a strong focus on performance and user experience.
           </p>
 
-          <div className="flex flex-wrap gap-4 pt-2">
-            <button className="px-6 py-3 bg-green-500 rounded-full font-medium hover:bg-green-400 transition">
-              View Projects →
-            </button>
-
-            <button className="px-6 py-3 border border-white/20 rounded-full hover:bg-white/10 transition">
-              Download Resume
-            </button>
+          <div className="flex flex-wrap gap-4 pt-4">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="group relative px-10 py-4 overflow-hidden rounded-full font-bold tracking-widest uppercase text-white border border-[#0C98FF]/50 hover:border-[#0C98FF] transition-all duration-300 shadow-[0_0_20px_rgba(12,152,255,0.2)] hover:shadow-[0_0_40px_rgba(12,152,255,0.6)] bg-black/20 backdrop-blur-sm"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0C98FF]/20 via-[#0C98FF]/10 to-transparent group-hover:from-[#0C98FF]/50 transition-all duration-500"></div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-[#0C98FF] to-cyan-400 opacity-0 group-hover:opacity-20 blur-xl transition-all duration-500"></div>
+              <span className="relative z-10 flex items-center justify-center gap-3">
+                Explore Work
+                <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </span>
+            </motion.button>
           </div>
         </div>
 

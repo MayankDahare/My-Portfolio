@@ -8,12 +8,14 @@ import Skills from './sections/Skills';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import Loader from './components/Loader';
+import Cursor from './components/Cursor';
 
 function App() {
 
   return (
     <>
-       <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
+      <Cursor />
+       <div className="min-h-screen bg-black font-sans text-white selection:bg-green-500/30 selection:text-green-200">
         <Loader />
       <Navbar />
       <Hero />

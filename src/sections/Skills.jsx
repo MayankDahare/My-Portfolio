@@ -79,11 +79,10 @@ const Skills = () => {
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`px-5 py-2 rounded-xl border text-sm transition ${
-                active === cat
+              className={`px-5 py-2 rounded-xl border text-sm transition ${active === cat
                   ? "bg-green-500 text-black border-green-500"
                   : "border-white/20 text-white hover:border-green-400"
-              }`}
+                }`}
             >
               {cat}
             </button>
@@ -102,9 +101,8 @@ const Skills = () => {
                 {/* HEADER */}
                 <button
                   onClick={() => setOpenMobile(isOpen ? null : cat)}
-                  className={`w-full px-5 py-3 flex justify-between items-center text-left text-sm ${
-                    isOpen ? "bg-green-500 text-black" : "bg-white/5 text-white"
-                  }`}
+                  className={`w-full px-5 py-3 flex justify-between items-center text-left text-sm ${isOpen ? "bg-green-500 text-black" : "bg-white/5 text-white"
+                    }`}
                 >
                   {cat}
                   <span className={`transition ${isOpen ? "rotate-180" : ""}`}>
